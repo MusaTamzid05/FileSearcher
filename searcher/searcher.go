@@ -30,6 +30,18 @@ func (f *FileSearcher) Search(target string) error {
     }
 
     for _, file := range files {
+
+        if file.IsDir() {
+            childDirPath := filepath.Join(f.dirPath, file.Name())
+            childFileSearcher := NewFileSearcher(childDirPath)
+            err = childFileSearcher.Search(target)
+
+            if err != nil {
+                log.Println(err)
+            }
+
+            continue
+        }
         if file.Name() == target {
             log.Println("Found ", target)
             path := filepath.Join(f.dirPath, target)
