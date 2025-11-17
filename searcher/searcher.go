@@ -3,6 +3,7 @@ package searcher
 import (
     "os"
     "log"
+    "fmt"
     "path/filepath"
 )
 
@@ -18,15 +19,13 @@ func (f *FileSearcher) Search(target string) error {
     dir, err := os.Open(f.dirPath)
 
     if err != nil {
-        log.Println("Error openning dir ", err)
-        return err
+        return fmt.Errorf("Error opening dir %s", err)
     }
 
     files, err := dir.ReadDir(-1)
 
     if err != nil {
-        log.Println("Error reading dir ", err)
-        return err
+        return fmt.Errorf("Error reading dir ", err)
     }
 
     dirAnalyzer := DirAnalyzer{}
