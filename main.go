@@ -6,7 +6,7 @@ import (
 
 
 func main() {
-    path := "/home/musa/python_pro"
+    path := "/home/musa/python_pro/trainer_package"
     searcher := searcher.NewFileSearcher(path)
-    searcher.Search("world.go")
+    searcher.Search("pipeline.py")
 }
