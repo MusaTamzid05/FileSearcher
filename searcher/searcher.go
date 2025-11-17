@@ -29,11 +29,21 @@ func (f *FileSearcher) Search(target string) error {
         return err
     }
 
+    dirAnalyzer := DirAnalyzer{}
+
     for _, file := range files {
+        currentFilePath := filepath.Join(f.dirPath, file.Name())
 
         if file.IsDir() {
-            childDirPath := filepath.Join(f.dirPath, file.Name())
-            childFileSearcher := NewFileSearcher(childDirPath)
+            size, err := dirAnalyzer.GetSize(currentFilePath)
+
+            if size >= 1024 {
+                log.Println(currentFilePath, "size ", size, " is greater than 1GB")
+
+            }
+
+
+            childFileSearcher := NewFileSearcher(currentFilePath)
             err = childFileSearcher.Search(target)
 
             if err != nil {
@@ -44,8 +54,8 @@ func (f *FileSearcher) Search(target string) error {
         }
         if file.Name() == target {
             log.Println("Found ", target)
-            path := filepath.Join(f.dirPath, target)
-            log.Println(path)
+            size, _:= GetFileSize(currentFilePath)
+            log.Println(currentFilePath, " = ", size)
         }
     }
 

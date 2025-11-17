@@ -6,7 +6,7 @@ import (
 
 
 func main() {
-    path := "/home/musa/go_workspace/src/google_file_system"
+    path := "/home/musa/python_pro"
     searcher := searcher.NewFileSearcher(path)
-    searcher.Search("master_server.go")
+    searcher.Search("world.go")
 }
