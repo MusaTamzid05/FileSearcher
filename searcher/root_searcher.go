@@ -45,30 +45,22 @@ func (r *RootSearcher) Search(target string) error  {
 
 
 func (r *RootSearcher) PrepareGoRoutineBatches(entries []fs.DirEntry) [][]fs.DirEntry {
-    totalEntries := len(entries)
-    log.Println("Total Entries ", totalEntries)
-
-    for index, entry := range entries {
-        log.Println(index, " = ", entry)
-    }
-    totalDataPerGoRoutine := totalEntries / r.workerCount
-
     batches :=[][]fs.DirEntry{}
+    totalDataPerGoRoutine := len(entries) / r.workerCount
+    currentBatch := []fs.DirEntry{}
 
-    for index := 0; index <= totalEntries; index += totalDataPerGoRoutine {
-        start := index
-        end := index + totalDataPerGoRoutine
-        if end > totalEntries {
-            end = totalEntries 
+    for _, entry := range entries {
+        currentBatch = append(currentBatch, entry)
 
+        if len(currentBatch) == totalDataPerGoRoutine {
+            batches = append(batches, currentBatch)
+            currentBatch = []fs.DirEntry{}
         }
+    }
 
-        log.Println(start, end)
-        currentBatch := entries[start: end]
-        log.Println(currentBatch)
+    if len(currentBatch) != 0 {
         batches = append(batches, currentBatch)
     }
-
     return batches
 
 }
